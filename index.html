@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BIM — Conceptos Clave</title>
+  <meta name="description" content="Página estática para aprender los conceptos clave de la metodología BIM: ISO 19650, CDE, BEP, LOIN/LOD, roles, dimensiones BIM, interoperabilidad (IFC/BCF/COBie) y más." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E🏗️%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      main { padding: 0 !important; }
+      header, footer { display: none !important; }
+      article { break-inside: avoid; }
+    }
+    ::selection { background: #dcfce7; }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900">
+  <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/80 border-b border-zinc-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-3">
+      <div class="font-semibold text-zinc-800 flex items-center gap-2">
+        <span class="text-xl">🏗️</span>
+        <span>BIM — Conceptos Clave</span>
+      </div>
+      <nav class="ml-auto hidden md:flex gap-4 text-sm">
+        <a href="#que-es-bim" class="hover:underline underline-offset-4">¿Qué es BIM?</a>
+        <a href="#iso19650" class="hover:underline underline-offset-4">ISO 19650</a>
+        <a href="#bep" class="hover:underline underline-offset-4">BEP</a>
+        <a href="#cde" class="hover:underline underline-offset-4">CDE</a>
+        <a href="#roles" class="hover:underline underline-offset-4">Roles</a>
+        <a href="#loin-lod" class="hover:underline underline-offset-4">LOIN/LOD</a>
+        <a href="#dimensiones" class="hover:underline underline-offset-4">Dimensiones</a>
+        <a href="#interop" class="hover:underline underline-offset-4">Interoperabilidad</a>
+        <a href="#coordinacion" class="hover:underline underline-offset-4">Coordinación</a>
+        <a href="#entregables" class="hover:underline underline-offset-4">Entregables</a>
+        <a href="#clasificacion" class="hover:underline underline-offset-4">Clasificación</a>
+        <a href="#flujo" class="hover:underline underline-offset-4">Flujo</a>
+      </nav>
+      <div class="ml-2 flex items-center gap-2 no-print">
+        <button id="printBtn" class="inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-sm shadow-sm bg-white">📄 Exportar PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <section class="mb-6 no-print">
+      <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+        <input id="search" placeholder="Buscar concepto..." class="flex-1 border rounded-xl p-2 bg-white" />
+        <span id="resultsCount" class="text-sm text-zinc-600"></span>
+      </div>
+    </section>
+
+    <section id="que-es-bim" class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">¿Qué es BIM?</h2>
+      <article class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6" data-text="bim metodologia informacion construccion digital gemelo digital colaboracion ciclo de vida">
+        <p class="leading-relaxed text-zinc-800">
+          <strong>BIM (Building Information Modeling)</strong> es un enfoque de <em>gestión de la información</em> a lo largo del ciclo de vida del activo (diseño, construcción y operación),
+          soportado por modelos digitales coordinados. Permite que disciplinas compartan datos trazables en un modelo federado, reduciendo reprocesos y mejorando decisiones.
+        </p>
+        <ul class="list-disc pl-5 mt-3 text-sm">
+          <li><strong>Modelo</strong>: representación digital con geometría + datos.</li>
+          <li><strong>Colaboración</strong>: procesos y responsabilidades claras sobre la información.</li>
+          <li><strong>Trazabilidad</strong>: cada entrega está planificada y versionada.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="iso19650" class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">Marco ISO 19650 (gestión de la información)</h2>
+      <article class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6" data-text="iso 19650 informacion requisitos oir air pir eir loiin necesidad planificacion entregas estados cde">
+        <p class="text-zinc-800">
+          La <strong>serie ISO 19650</strong> define cómo planificar, gestionar, producir y compartir información en proyectos con BIM.
+        </p>
+        <div class="grid md:grid-cols-2 gap-4 mt-3 text-sm">
+          <div>
+            <div class="font-medium mb-1">Requisitos de información</div>
+            <ul class="list-disc pl-5">
+              <li><strong>OIR</strong> — Organizational Information Requirements (estrategia del propietario).</li>
+              <li><strong>AIR</strong> — Asset Information Requirements (operación/mantenimiento).</li>
+              <li><strong>PIR</strong> — Project Information Requirements (proyecto).</li>
+              <li><strong>EIR</strong> — Exchange Information Requirements (lo que debe entregarse y cuándo).</li>
+              <li><strong>LOIN</strong> — <em>Level of Information Need</em>: nivel mínimo y suficiente de información requerida.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-medium mb-1">Planes y organización</div>
+            <ul class="list-disc pl-5">
+              <li><strong>BEP</strong> — Plan de Ejecución BIM (pre y post contrato).</li>
+              <li><strong>MIDP</strong> — Master Information Delivery Plan (plan maestro de entregas).</li>
+              <li><strong>TIDP</strong> — Task Information Delivery Plan (plan por equipo/tarea).</li>
+              <li><strong>CDE</strong> — Common Data Environment (entorno común de datos).</li>
+            </ul>
+          </div>
+        </div>
+        <p class="text-xs text-zinc-600 mt-3">Nota: ISO 19650 enfatiza “necesidad de información” (LOIN) sobre etiquetas genéricas de detalle.</p>
+      </article>
+    </section>
+
+    <section id="bep" class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">BEP — Plan de Ejecución BIM</h2>
+      <article class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6" data-text="bep plan ejecucion bim responsabilidades herramientas codificacion entregables validacion">
+        <p class="text-zinc-800">
+          El <strong>BEP</strong> describe <em>cómo</em> se gestionará la información: roles, herramientas, convenciones y criterios de calidad.
+        </p>
+        <ul class="list-disc pl-5 mt-2 text-sm">
+          <li>Objetivos BIM, alcance y estándares aplicables (ISO 19650, IFC, clasificaciones).</li>
+          <li>Organigrama y responsabilidades (RACI), flujos de aprobación y coordinación.</li>
+          <li>Estrategia de modelos: disciplina, niveles/plantas, federación, referencias.</li>
+          <li>Convenciones de <strong>nomenclatura</strong>, <strong>propiedades</strong> y <strong>versionado</strong>.</li>
+          <li>Requisitos de <strong>interoperabilidad</strong> (IFC/BCF/COBie) y de <strong>calidad</strong> (reglas de validación).</li>
+          <li>Herramientas y <strong>CDE</strong>, calendario de <strong>entregas</strong> (MIDP/TIDP).</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="cde" class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">CDE — Entorno Común de Datos</h2>
+      <article class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6" data-text="cde entorno comun datos wip shared published archived estados control revision trazabilidad auditoria">
+        <p class="text-zinc-800">
+          El <strong>CDE</strong> es el lugar controlado donde se crea, revisa, comparte y publica la información del proyecto.
+        </p>
+        <div class="grid md:grid-cols-2 gap-4 mt-2 text-sm">
+          <div>
+            <div class="font-medium">Estados típicos</div>
+            <ul class="list-disc pl-5">
+              <li><strong>WIP</strong> (Work in Progress): trabajo interno del equipo.</li>
+              <li><strong>Shared</strong>: listo para compartir con otros equipos.</li>
+              <li><strong>Published</strong>: entregable contractual/aprobado.</li>
+              <li><strong>Archived</strong>: histórico.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-medium">Buenas prácticas</div>
+            <ul class="list-disc pl-5">
+              <li>Nomenclatura y metadatos consistentes.</li>
+              <li>Control de revisiones y permisos por rol.</li>
+              <li>Trazabilidad: cada publicación responde a un requerimiento (EIR/LOIN).</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="roles" class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">Roles BIM</h2>
+      <article class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6" data-text="roles bim manager coordinator modeler autor responsable aprobador verificaciones">
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div class="rounded-xl border border-zinc-200 p-4">
+            <div class="font-medium">BIM Manager</div>
+            <p class="mt-1 text-zinc-700">Gobierna la estrategia BIM; define estándares, BEP, CDE, KPIs y auditorías.</p>
+          </div>
+          <div class="rounded-xl border border-zinc-200 p-4">
+            <div class="font-medium">BIM Coordinator</div>
+            <p class="mt-1 text-zinc-700">Coordina modelos de distintas disciplinas, supervisa federación, detección de interferencias y cumplimiento de reglas.</p>
+          </div>
+          <div class="rounded-xl border border-zinc-200 p-4">
+            <div class="font-medium">Modeler / Author</div>
+            <p class="mt-1 text-zinc-700">Modela y enriquece información según LOIN/LOD y plantillas; prepara entregas.</p>
+          </div>
+        </div>
+        <p class="text-xs text-zinc-600 mt-3">Nota: los nombres exactos pueden variar según contrato/país; lo clave son las responsabilidades.</p>
+      </article>
+    </section>
+
+    <section id="loin-lod" class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">LOIN / LOD — Nivel de Información y de Desarrollo</h2>
+      <article class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6" data-text="loIN level of information need lod nivel desarrollo detalle informacion geometria atributos propiedades loI loG">
+        <p class="text-zinc-800">
+          <strong>LOIN</strong> (<em>Level of Information Need</em>) define el <em>mínimo suficiente</em> de información (geométrica, alfanumérica y documentación) requerido para una finalidad específica (p. ej., presupuesto o coordinación).
+        </p>
+        <div class="grid md:grid-cols-2 gap-4 mt-3 text-sm">
+          <div>
+            <div class="font-medium mb-1">LOD (BIMForum/otros)</div>
+            <ul class="list-disc pl-5">
+              <li><strong>LOD 100–200</strong>: conceptual/elemental.</li>
+              <li><strong>LOD 300</strong>: coordinación.</li>
+              <li><strong>LOD 350</strong>: interfaces/ensambles.</li>
+              <li><strong>LOD 400</strong>: fabricación/instalación.</li>
+              <li><strong>LOD 500</strong>: verificado como construido.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-medium mb-1">Relación con LOIN</div>
+            <ul class="list-disc pl-5">
+              <li><strong>LOg</strong> (geometría) + <strong>LOi</strong> (información) + <strong>documentos</strong> = LOIN.</li>
+              <li>Evita “sobremodelar”: entregar lo necesario, cuando es requerido.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="dimensiones" class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">Dimensiones BIM (3D→7D+)</h2>
+      <article class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6" data-text="3d 4d 5d 6d 7d tiempo coste sostenibilidad fm seguridad">
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div class="rounded-xl border border-zinc-200 p-4"><div class="font-medium">3D</div><p class="mt-1">Geometría, coordinación espacial, modelo federado.</p></div>
+          <div class="rounded-xl border border-zinc-200 p-4"><div class="font-medium">4D (tiempo)</div><p class="mt-1">Vincular tareas/cronograma con el modelo (simulación constructiva).</p></div>
+          <div class="rounded-xl border border-zinc-200 p-4"><div class="font-medium">5D (coste)</div><p class="mt-1">Mediciones y presupuesto conectados a elementos del modelo.</p></div>
+          <div class="rounded-xl border border-zinc-200 p-4"><div class="font-medium">6D (sostenibilidad)</div><p class="mt-1">Análisis energético/ambiental y desempeño.</p></div>
+          <div class="rounded-xl border border-zinc-200 p-4"><div class="font-medium">7D (O&amp;M/FM)</div><p class="mt-1">Operación y mantenimiento; gemelos digitales.</p></div>
+          <div class="rounded-xl border border-zinc-200 p-4"><div class="font-medium">8D (seguridad)*</div><p class="mt-1">Prevención de riesgos (según práctica local). <span class="text-xs text-zinc-600">*no estandarizado</span></p></div>
+        </div>
+        <p class="text-xs text-zinc-600 mt-3">Las denominaciones 6D/7D/8D no están normalizadas internacionalmente, pero se usan como guía práctica.</p>
+      </article>
+    </section>
+
+    <section id="interop" class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">Interoperabilidad</h2>
+      <article class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6" data-text="ifc bcf cobie intercambio openbim iso 16739 interoperabilidad formato abierto incidencias">
+        <ul class="list-disc pl-5 text-sm">
+          <li><strong>IFC</strong> (ISO 16739): formato abierto para intercambio de modelos (openBIM).</li>
+          <li><strong>BCF</strong> (BIM Collaboration Format): incidencias/comentarios con referencias al modelo.</li>
+          <li><strong>COBie</strong>: especificación para datos de activos/operación (entregas a FM).</li>
+        </ul>
+        <p class="text-xs text-zinc-600 mt-3">Buenas prácticas: acordar versiones IFC, schema de propiedades y validaciones antes de empezar.</p>
+      </article>
+    </section>
+
+    <section id="coordinacion" class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">Coordinación y Calidad</h2>
+      <article class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6" data-text="clash detection model checking reglas validacion qa qc reuniones coordinacion bcf">
+        <ul class="list-disc pl-5 text-sm">
+          <li><strong>Clash detection</strong> y revisión visual en modelo federado.</li>
+          <li><strong>Model checking</strong> con reglas (nombres, niveles, clasificaciones, propiedades obligatorias).</li>
+          <li>Plan de <strong>QA/QC</strong> con listas de verificación por disciplina y por entrega.</li>
+          <li>Registro de <strong>incidencias</strong> y acuerdos (BCF u otra herramienta) y su trazabilidad en el CDE.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="entregables" class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">Entregables de información</h2>
+      <article class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6" data-text="midp tidp matrices entregas nomenclatura codificacion revision aprobado publicado">
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <div class="font-medium">Planificación</div>
+            <ul class="list-disc pl-5">
+              <li><strong>MIDP</strong>: lista maestra de entregables, responsables y fechas.</li>
+              <li><strong>TIDP</strong>: entregables por equipo, paso a paso.</li>
+              <li><strong>Matriz LOIN</strong>: finalidad y necesidades por fase/entrega.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-medium">Control</div>
+            <ul class="list-disc pl-5">
+              <li>Convenciones de <strong>nombres</strong> y <strong>metadatos</strong> (código de proyecto, disciplina, estado, revisión).</li>
+              <li>Rutas/estados del CDE (WIP→Shared→Published→Archived).</li>
+              <li>Registros de aprobación y <strong>publicación</strong> (historial de revisiones).</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="clasificacion" class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">Sistemas de clasificación</h2>
+      <article class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6" data-text="uniclass omniclass masterformat clasificacion codigos taxonomia propiedades">
+        <p class="text-sm text-zinc-800">Acordar una taxonomía desde el inicio mejora la búsqueda, medición y mantenimiento.</p>
+        <ul class="list-disc pl-5 text-sm mt-2">
+          <li><strong>Uniclass</strong> (UK), <strong>OmniClass</strong> (NA), <strong>MasterFormat</strong> (NA) — según contrato/mercado.</li>
+          <li>Vincular códigos a elementos/propiedades y a presupuestos (5D).</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="flujo" class="mb-12">
+      <h2 class="text-xl font-semibold mb-3">Flujo general recomendado</h2>
+      <article class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6" data-text="flujo proceso fases planificacion publicacion revision interoperabilidad coordinacion">
+        <ol class="list-decimal pl-5 text-sm">
+          <li>Definir objetivos BIM y <strong>EIR</strong>; acordar <strong>LOIN</strong> por entregable.</li>
+          <li>Establecer <strong>BEP</strong>, <strong>MIDP/TIDP</strong>, nomenclatura y CDE.</li>
+          <li>Modelar por disciplina; ejecutar controles QA/QC y coordinación (clashes/incidencias).</li>
+          <li>Intercambio <strong>IFC/BCF/COBie</strong> según hito; publicar en CDE.</li>
+          <li>Revisión/aprobación; versión publicada; lecciones aprendidas.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="mb-16">
+      <div class="rounded-3xl border border-zinc-200 bg-white shadow-sm p-6">
+        <p class="text-sm text-zinc-700">Esta página es estática y puede publicarse en GitHub Pages o incrustarse como iframe en otro sitio.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-200 py-8 text-center text-xs text-zinc-500">
+    BIM — Conceptos Clave · Hecho con ♥ · Exporta con “📄 Exportar PDF”
+  </footer>
+
+  <script>
+    // Búsqueda simple (filtra por texto contenido en cada article)
+    const search = document.getElementById('search');
+    const cards = Array.from(document.querySelectorAll('article[data-text]'));
+    const count = document.getElementById('resultsCount');
+    function applyFilter(){
+      const q = (search.value || '').toLowerCase().trim();
+      let visible = 0;
+      cards.forEach(card => {
+        const hay = (card.innerText + ' ' + card.dataset.text).toLowerCase();
+        const show = !q || hay.includes(q);
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      count.textContent = q ? visible + ' resultado(s)' : '';
+    }
+    search?.addEventListener('input', applyFilter);
+    applyFilter();
+
+    // Imprimir / PDF
+    document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
